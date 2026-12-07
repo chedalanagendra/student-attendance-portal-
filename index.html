@@ -1,0 +1,345 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="YTC Academic Portal - Student Attendance & Joining Date Directory">
+  <title>YTC Academic Portal | Student Attendance & Directory System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Formal College Portal Login -->
+  <section id="loginPage" class="login-page">
+    <div class="login-wrapper">
+      <div class="institutional-badge-top">
+        <img src="LOGOC.jpeg" alt="Aarohan YTC Logo" class="login-logo-img">
+        <div class="inst-titles">
+          <h2>YOUTH TRAINING CENTER (YTC)</h2>
+          <p>AAROHAN Â· Academic Attendance Portal</p>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <div class="card-gold-stripe"></div>
+        <div class="login-header">
+          <h3>Faculty & Teacher Portal</h3>
+          <p class="auth-notice">Authorized Academic Staff Sign-In Only</p>
+        </div>
+
+        <form id="loginForm" class="login-body">
+          <div class="form-group">
+            <label for="username">Faculty Username / ID</label>
+            <input id="username" type="text" placeholder="Enter faculty username" required autocomplete="username">
+          </div>
+
+          <div class="form-group">
+            <label for="password">Security Password</label>
+            <input id="password" type="password" placeholder="Enter password" required autocomplete="current-password">
+          </div>
+
+          <p id="loginError" class="error-msg" role="alert"></p>
+
+          <button class="btn-navy-submit" type="submit">Sign In to Academic Portal</button>
+        </form>
+
+        <div class="login-footer">
+          <p>Â© Academic Year 2026-2027 Â· YTC Administration Office</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Institutional Dashboard -->
+  <main id="dashboard" class="dashboard hidden">
+    <!-- Formal Navy Masthead Header -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="inst-brand">
+          <img src="LOGOC.jpeg" alt="Aarohan YTC Logo" class="nav-logo-img">
+          <div class="inst-naming">
+            <span class="inst-subtitle">AAROHAN Â· AI FELLOWSHIP PROGRAM</span>
+            <h1 class="inst-title">YOUTH TRAINING CENTER (YTC)</h1>
+            <span class="inst-dept">Department of Student Affairs & Academic Records</span>
+          </div>
+        </div>
+
+        <div class="masthead-faculty">
+          <div class="faculty-box">
+            <span class="faculty-badge">Faculty In-Charge</span>
+            <span class="faculty-name">Somesh</span>
+            <span class="faculty-status">â— Session Active</span>
+          </div>
+          <button id="logoutBtn" class="btn-logout" title="Secure Logout">Logout</button>
+        </div>
+      </div>
+
+      <!-- Masthead Golden Border Accent Line -->
+      <div class="gold-accent-line"></div>
+
+      <!-- Session Sub-bar (Below Navbar) -->
+      <div class="session-bar">
+        <div class="session-item">
+          <strong>Academic Year:</strong> 2026 â€“ 2027
+        </div>
+        <div class="session-divider">|</div>
+        <div class="session-item">
+          <strong>Faculty In-Charge:</strong> <span class="faculty-highlight">Somesh</span>
+        </div>
+        <div class="session-divider">|</div>
+        <div class="session-item">
+          <strong>Batch:</strong> General Students Directory (Cohort A)
+        </div>
+        <div class="session-divider">|</div>
+        <div class="session-item" id="systemDateDisplay">
+          <strong>Date:</strong> 28 October 2026
+        </div>
+      </div>
+    </header>
+
+    <div class="portal-body">
+      <!-- Date Control & Daily Session Card -->
+      <section class="control-panel">
+        <div class="control-left">
+          <span class="control-tag">DAILY ATTENDANCE REGISTER</span>
+          <h2 id="selectedDateText">Attendance Register for 28 October 2026</h2>
+          <p class="control-sub">Faculty In-Charge: <strong>Somesh</strong> Â· Record, verify, and export official daily classroom attendance.</p>
+        </div>
+
+        <div class="control-right">
+          <div class="date-navigator">
+            <label for="attendanceDate">Attendance Date:</label>
+            <div class="date-picker-wrap">
+              <button type="button" id="prevDayBtn" class="btn-date-nav" title="Previous Day">â—€</button>
+              <input type="date" id="attendanceDate">
+              <button type="button" id="nextDayBtn" class="btn-date-nav" title="Next Day">â–¶</button>
+              <button type="button" id="todayBtn" class="btn-date-today">Today</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Institutional Metrics Bar -->
+      <section class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">Total Registered Students</span>
+          <div class="metric-value-row">
+            <strong id="totalCount" class="metric-number">46</strong>
+            <span class="metric-badge navy">Enrolled</span>
+          </div>
+          <span class="metric-desc">Total cohort directory size</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Present in Session</span>
+          <div class="metric-value-row">
+            <strong id="presentCount" class="metric-number text-green">0</strong>
+            <span class="metric-badge green">Attended</span>
+          </div>
+          <span class="metric-desc">Verified classroom presence</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Absent / Leave</span>
+          <div class="metric-value-row">
+            <strong id="absentCount" class="metric-number text-red">0</strong>
+            <span class="metric-badge red">Not Present</span>
+          </div>
+          <span class="metric-desc">Unexcused or notified absence</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Attendance Percentage</span>
+          <div class="metric-value-row">
+            <strong id="attendanceRate" class="metric-number text-purple">0%</strong>
+            <span class="metric-badge purple">Daily Rate</span>
+          </div>
+          <div class="progress-track">
+            <div id="rateProgressFill" class="progress-bar" style="width: 0%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dedicated Official Print Header & Summary (Rendered on Print Sheet) -->
+      <section class="print-only-report-header" id="printReportSection">
+        <div class="print-masthead">
+          <div class="print-logo-row">
+            <img src="LOGOC.jpeg" alt="YTC Logo" class="print-logo">
+            <div class="print-inst-info">
+              <h2>YOUTH TRAINING CENTER (YTC)</h2>
+              <p class="print-program">AAROHAN Â· AI FELLOWSHIP PROGRAM</p>
+              <h3 class="print-doc-title">OFFICIAL CLASSROOM ATTENDANCE & VERIFICATION REGISTER</h3>
+            </div>
+          </div>
+          <div class="print-meta-grid">
+            <div><strong>Academic Year:</strong> 2026 â€“ 2027</div>
+            <div><strong>Date of Attendance:</strong> <span id="printDateDisplay">28 October 2026</span></div>
+            <div><strong>Batch / Cohort:</strong> General Students Directory (Cohort A)</div>
+            <div><strong>Faculty In-Charge:</strong> Somesh</div>
+          </div>
+        </div>
+
+        <!-- Attendance Summary Box: Presents & Absents -->
+        <div class="print-summary-card">
+          <div class="print-stat-item">
+            <span class="print-stat-title">TOTAL ENROLLED</span>
+            <strong id="printTotalCount" class="print-stat-val">46</strong>
+          </div>
+          <div class="print-stat-item print-stat-presents">
+            <span class="print-stat-title">TOTAL PRESENTS (âœ“)</span>
+            <strong id="printPresentsCount" class="print-stat-val">0</strong>
+          </div>
+          <div class="print-stat-item print-stat-absents">
+            <span class="print-stat-title">TOTAL ABSENTS (âœ•)</span>
+            <strong id="printAbsentsCount" class="print-stat-val">0</strong>
+          </div>
+          <div class="print-stat-item">
+            <span class="print-stat-title">ATTENDANCE RATE</span>
+            <strong id="printPercentage" class="print-stat-val">0%</strong>
+          </div>
+        </div>
+
+        <!-- Absent Students Summary List Callout -->
+        <div class="print-absentees-box">
+          <div class="print-absentees-label">OFFICIAL LIST OF ABSENT STUDENTS:</div>
+          <div id="printAbsenteesList" class="print-absentees-content">None (All 46 students recorded present)</div>
+        </div>
+      </section>
+
+      <!-- Institutional Table Card -->
+      <section class="academic-sheet-card">
+        <div class="sheet-header">
+          <div class="sheet-title-group">
+            <h3>Student Attendance & Joining Date Directory</h3>
+            <span class="sheet-meta">Total Directory Records: <strong id="studentListCount">46</strong> Students</span>
+          </div>
+
+          <div class="sheet-actions">
+            <div class="search-input-group">
+              <span class="search-symbol">ðŸ”</span>
+              <input id="searchInput" type="search" placeholder="Search student name or roll...">
+            </div>
+
+            <button id="markAllPresentBtn" class="btn-action-green" type="button" title="Mark entire class present">
+              âœ“ Mark All Present
+            </button>
+
+            <button id="exportCsvBtn" class="btn-action-outline" type="button" title="Export attendance records to CSV">
+              â¬‡ Export CSV
+            </button>
+
+            <button id="printBtn" class="btn-action-outline" type="button" title="Print formal attendance sheet with presents & absents">
+              ðŸ–¨ Print Sheet
+            </button>
+
+            <button id="openAddStudentBtn" class="btn-action-navy" type="button">
+              + Enroll Student
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Tab Ribbon -->
+        <div class="filter-ribbon">
+          <span class="filter-label">Display Filter:</span>
+          <button type="button" class="filter-tab active" data-filter="all">All Records (<span id="filterAllCount">46</span>)</button>
+          <button type="button" class="filter-tab" data-filter="present">Present (<span id="filterPresentCount">0</span>)</button>
+          <button type="button" class="filter-tab" data-filter="absent">Absent (<span id="filterAbsentCount">0</span>)</button>
+          <button type="button" class="filter-tab" data-filter="unmarked">Unmarked (<span id="filterUnmarkedCount">46</span>)</button>
+        </div>
+
+        <!-- Official Data Table -->
+        <div class="table-responsive">
+          <table class="academic-table" id="attendanceMainTable">
+            <thead>
+              <tr>
+                <th class="col-roll">Roll No.</th>
+                <th class="col-name">Student Full Name</th>
+                <th class="col-date">Date of Joining</th>
+                <th class="col-status">Attendance Status</th>
+                <th class="col-actions">Daily Attendance Verification</th>
+              </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyMessage" class="empty-notice hidden">
+          <p>No matching student records found for the current search criteria.</p>
+        </div>
+
+        <!-- Sheet Footer Summary -->
+        <div class="sheet-footer">
+          <div class="footer-summary-text">
+            <span id="markedCount">0 of 46 marked</span> Â· Official Record generated for internal YTC faculty review.
+          </div>
+          <div class="footer-actions">
+            <button id="resetBtn" class="btn-danger-link" type="button">
+              Clear & Reset Today's Attendance
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formal Sign-Off Footer for Print Sheet -->
+      <div class="print-signoff-box">
+        <div class="print-signoff-declaration">
+          <strong>FACULTY VERIFICATION & DECLARATION:</strong>
+          <p>I hereby certify that the classroom attendance recorded above accurately reflects the presence and absence of students for the indicated session date.</p>
+        </div>
+        <div class="print-signoff-row">
+          <div>Verified By Faculty: <strong>Somesh</strong></div>
+          <div>Date: <span id="printSignDate">28/10/2026</span></div>
+          <div class="print-sig-line">Faculty Signature: _______________________________</div>
+        </div>
+      </div>
+
+      <!-- Institutional Footer -->
+      <footer class="portal-footer">
+        <p><strong>Youth Training Center (YTC)</strong> Â· Student Information & Attendance Directory System</p>
+        <p class="footer-copy">Faculty In-Charge: <strong>Somesh</strong> Â· All records are maintained under official institute academic guidelines.</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Enroll / Add Student Modal -->
+  <div id="addStudentModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-box">
+      <div class="modal-gold-bar"></div>
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">Student Enrollment & Directory Entry</h3>
+          <p class="modal-desc">Add a new student to the official institute attendance register</p>
+        </div>
+        <button type="button" id="closeModalBtn" class="modal-close-icon" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="addStudentForm" class="modal-body-form">
+        <div class="form-field">
+          <label for="newRoll">Assigned Roll Number</label>
+          <input id="newRoll" type="text" placeholder="e.g. 47" required>
+          <small class="field-hint">Auto-sequenced to the next chronological roll number.</small>
+        </div>
+
+        <div class="form-field">
+          <label for="newName">Full Student Legal Name</label>
+          <input id="newName" type="text" placeholder="e.g. S. RAJESH KUMAR" required>
+        </div>
+
+        <div class="form-field">
+          <label for="newJoiningDate">Official Date of Joining</label>
+          <input id="newJoiningDate" type="date" required>
+        </div>
+
+        <p id="studentFormError" class="modal-error" role="alert"></p>
+
+        <div class="modal-foot">
+          <button type="button" id="cancelStudentBtn" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary-navy">Enroll & Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
+
